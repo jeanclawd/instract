@@ -6,6 +6,10 @@ It is a web page that you can install on a phone. There is no server: the video 
 
 **[Open instract](https://jeanclawd.github.io/instract/)**
 
+[![Walkthrough: choosing a video, setting the rate, taking the images, looking at one, setting repeats aside, the transcript, and the folder for an agent](docs/media/v0.1.0.gif)](docs/media/v0.1.0.mp4)
+
+*The app in 43 seconds, [also as an MP4](docs/media/v0.1.0.mp4), without sound. It shows the real app and what it really takes from the video. The recipe video is invented, the transcript is a sample, and OpenRouter's sign-in page and the wait for the transcript are cut.*
+
 ## How to use it
 
 1. **Save the video on your phone.** In Instagram or TikTok: Share, then Save or Download, when the author allows it. A web page cannot fetch a video from a link: these sites refuse it, and instract says so.
