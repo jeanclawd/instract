@@ -268,11 +268,11 @@ export async function fresh() {
 async function received(): Promise<File | "link" | undefined> {
   const what = new URLSearchParams(location.search).get("share");
   if (!what) return;
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", import.meta.env.BASE_URL);
   if (what === "link") return "link";
   const cache = await caches.open("instract-shared");
-  const res = await cache.match("/shared");
-  await cache.delete("/shared");
+  const res = await cache.match(`${import.meta.env.BASE_URL}shared`);
+  await cache.delete(`${import.meta.env.BASE_URL}shared`);
   if (!res) {
     notice.value = { text: t.shareFailed, bad: true };
     return;

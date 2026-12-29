@@ -50,7 +50,7 @@ export async function signIn() {
   const challenge = base64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pending.verifier))));
   const url = new URL("https://openrouter.ai/auth");
   // The name, the limit in dollars and the end are what OpenRouter suggests to the user, who can change them.
-  url.search = new URLSearchParams({ callback_url: `${location.origin}/`, code_challenge: challenge, code_challenge_method: "S256", state: pending.state, key_label: "instract", limit: "5", expiration: "90-days" }).toString();
+  url.search = new URLSearchParams({ callback_url: location.origin + import.meta.env.BASE_URL, code_challenge: challenge, code_challenge_method: "S256", state: pending.state, key_label: "instract", limit: "5", expiration: "90-days" }).toString();
   location.assign(url);
 }
 /** When the page opens again. A code that this tab did not ask for is ignored: it would put somebody else's key here. */
@@ -59,7 +59,7 @@ export async function finishSignIn(): Promise<"none" | "ok" | "refused" | "faile
   if (!text) return "none";
   sessionStorage.removeItem(PENDING);
   const query = new URLSearchParams(location.search);
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", import.meta.env.BASE_URL);
   const { verifier, state } = JSON.parse(text) as { verifier: string; state: string };
   const code = query.get("code");
   if (!code || query.get("state") !== state) return "refused";

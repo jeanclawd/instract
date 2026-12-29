@@ -3,6 +3,8 @@ import { createReadStream, readFileSync } from "node:fs";
 import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
 
+/** Where the app lives on its site: / unless INSTRACT_BASE says /something/. */
+const BASE = process.env.INSTRACT_BASE ?? "/";
 const CORE = "node_modules/@ffmpeg/core";
 const VERSION = JSON.parse(readFileSync(`${CORE}/package.json`, "utf8")).version as string;
 const FILES = { "ffmpeg-core.js": "text/javascript", "ffmpeg-core.wasm": "application/wasm" };
@@ -12,7 +14,7 @@ const ffmpeg = (): Plugin => ({
   name: "ffmpeg-core",
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      const name = Object.keys(FILES).find((f) => req.url?.startsWith(`/ffmpeg/${VERSION}/${f}`)) as keyof typeof FILES | undefined;
+      const name = Object.keys(FILES).find((f) => req.url?.startsWith(`${BASE}ffmpeg/${VERSION}/${f}`)) as keyof typeof FILES | undefined;
       if (!name) return next();
       res.setHeader("content-type", FILES[name]);
       createReadStream(`${CORE}/dist/esm/${name}`).pipe(res);
@@ -28,7 +30,7 @@ const serviceWorker = (): Plugin => ({
   name: "service-worker",
   apply: "build",
   generateBundle(_, bundle) {
-    const assets = Object.keys(bundle).filter((f) => f.startsWith("assets/")).map((f) => `/${f}`);
+    const assets = Object.keys(bundle).filter((f) => f.startsWith("assets/"));
     const source = readFileSync("src/sw.js", "utf8");
     const version = createHash("sha256").update(source + assets.join() + readFileSync("index.html")).digest("hex").slice(0, 10);
     this.emitFile({ type: "asset", fileName: "sw.js", source: source.replace('"dev"', JSON.stringify(version)).replace("[/* assets */]", JSON.stringify(assets)) });
@@ -38,8 +40,9 @@ const serviceWorker = (): Plugin => ({
 const policy = /Content-Security-Policy = "([^"]+)"/.exec(readFileSync("netlify.toml", "utf8"))![1]!;
 
 export default defineConfig({
+  base: BASE,
   plugins: [preact(), ffmpeg(), serviceWorker()],
-  define: { __FFMPEG__: JSON.stringify(`/ffmpeg/${VERSION}/`) },
+  define: { __FFMPEG__: JSON.stringify(`${BASE}ffmpeg/${VERSION}/`) },
   // The worker of @ffmpeg/ffmpeg must stay a file of its own.
   optimizeDeps: { exclude: ["@ffmpeg/ffmpeg"] },
   build: { target: "es2022", assetsInlineLimit: 0 },

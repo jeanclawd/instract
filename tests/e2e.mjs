@@ -9,7 +9,8 @@ import { preview } from "vite";
 import { videos } from "./videos.mjs";
 
 const PORT = 4399;
-const URL_ = `http://127.0.0.1:${PORT}`;
+/** Without its last slash. INSTRACT_BASE=/instract/ tests the app under a path, as it was built. */
+const URL_ = `http://127.0.0.1:${PORT}${(process.env.INSTRACT_BASE ?? "/").slice(0, -1)}`;
 const V = videos();
 const SHOTS = "tests/shots";
 mkdirSync(SHOTS, { recursive: true });
@@ -24,7 +25,7 @@ async function visitor({ width = 390, height = 844, answer = () => ({ json: WORD
   const context = await browser.newContext({ viewport: { width, height }, locale: "fr-FR", acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"], deviceScaleFactor: 1 });
   const out = [];
   const wrong = [];
-  await context.route((u) => u.origin !== URL_, async (route) => {
+  await context.route((u) => u.origin !== new URL(URL_).origin, async (route) => {
     const r = route.request();
     out.push({ url: r.url(), method: r.method(), headers: r.headers(), body: r.postDataBuffer() });
     const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
@@ -39,7 +40,7 @@ async function visitor({ width = 390, height = 844, answer = () => ({ json: WORD
   page.setDefaultTimeout(60_000);
   page.on("pageerror", (e) => wrong.push(e.message));
   page.on("console", (m) => /Content.Security.Policy/i.test(m.text()) && wrong.push(m.text()));
-  await page.goto(URL_);
+  await page.goto(`${URL_}/`);
   const b = (name) => page.getByRole("button", { name });
   return {
     page, context, out, wrong, b,

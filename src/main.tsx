@@ -5,4 +5,4 @@ import "./style.css";
 
 render(<App />, document.getElementById("app")!);
 void start();
-if (import.meta.env.PROD && "serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js");
+if (import.meta.env.PROD && "serviceWorker" in navigator) void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);

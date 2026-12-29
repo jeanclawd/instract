@@ -6,7 +6,8 @@
     <title>instract</title>
     <meta name="description" content="Des images et du texte à partir d’une vidéo." />
     <meta name="theme-color" content="#E9ECEC" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- With credentials: a site behind a password would refuse it otherwise. -->
+    <link rel="manifest" crossorigin="use-credentials" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
   </head>

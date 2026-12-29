@@ -80,6 +80,8 @@ npm run test:e2e   # needs Chrome and ffmpeg; screenshots go to tests/shots
 
 On Netlify, import the repository. `netlify.toml` holds the settings: build command `npm run build`, publish directory `dist`, no environment variable. The sign-in with OpenRouter works at any https address.
 
+To serve it under a path instead of at the top of a site: `INSTRACT_BASE=/something/ npm run build`, then serve `dist` there over https with the header of `netlify.toml`. It works behind a password (HTTP basic authentication).
+
 ## Licenses
 
 The programs that instract uses are listed in [public/licenses.txt](public/licenses.txt), which is published with the site. **FFmpeg is under the GPL, version 2 or later**: whoever publishes the site distributes it, and must keep that notice with its link to the source.
