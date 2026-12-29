@@ -186,7 +186,7 @@ await test("refuses what would fill the memory, and proposes a rate that fits", 
 });
 
 await test("cancels, and starts again", async () => {
-  for (const [name, query] of [["recette.mp4", ""], ["hevc.mp4", "?moteur=ffmpeg"]]) {
+  for (const [name, query] of [["busy.mp4", ""], ["busy-hevc.mp4", "?moteur=ffmpeg"]]) {
     const v = await visitor();
     await v.page.goto(`${URL_}/${query}`);
     await v.open(name);
@@ -199,7 +199,7 @@ await test("cancels, and starts again", async () => {
     await v.page.getByText("Extraction annulée").waitFor();
     await v.rate(4);
     await v.extract();
-    assert.equal((await v.times()).length, name === "hevc.mp4" ? 3 : 6);
+    assert.equal((await v.times()).length, 20);
     await v.done();
   }
 });

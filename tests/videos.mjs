@@ -16,6 +16,9 @@ export function videos() {
   make("silent.mp4", [...picture(3), ...h264]);
   make("sound.mp4", [...tone(3), "-c:a", "aac"]);
   make("hevc.mp4", [...picture(6), ...tone(6), "-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p", "-tag:v", "hvc1", "-c:a", "aac"]);
+  // Long enough to be cancelled, even on a fast computer.
+  make("busy.mp4", [...picture(40), ...h264]);
+  make("busy-hevc.mp4", [...picture(40), "-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]);
   // As a browser records: the file does not say how long it is.
   make("recorded.webm", [...picture(4), "-c:v", "libvpx", "-b:v", "1M", "-live", "1", "-f", "webm"]);
   // A phone films lying down and writes that the picture must be turned.
