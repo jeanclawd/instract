@@ -23,8 +23,30 @@ jobs:
       - run: npm run test:e2e
         env:
           CHROME: /usr/bin/google-chrome
+      - name: Again as on GitHub Pages, under a path and without headers
+        run: npm run build && npm run test:e2e
+        env:
+          CHROME: /usr/bin/google-chrome
+          INSTRACT_BASE: /instract/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: screenshots
           path: tests/shots
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

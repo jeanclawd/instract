@@ -4,6 +4,8 @@ Turns a video into images, and its sound into text if you want. It is made for s
 
 It is a web page that you can install on a phone. There is no server: the video stays on your device. The interface is in French.
 
+**[Open instract](https://jeanclawd.github.io/instract/)**
+
 ## How to use it
 
 1. **Save the video on your phone.** In Instagram or TikTok: Share, then Save or Download, when the author allows it. A web page cannot fetch a video from a link: these sites refuse it, and instract says so.
@@ -48,7 +50,7 @@ The player wins on speed, needs no download and can use the video chip of a phon
 
 **ffmpeg comes from our own address**, not from a public one, so that the page contacts nobody else and works offline. It is 35 MB and only loads when needed: for the sound, or for a video that the browser cannot read. It is the version with one thread: the other one needs special headers and is less reliable on phones.
 
-**Security.** The `Content-Security-Policy` in `netlify.toml` lets the page contact OpenRouter and OpenAI, and nothing else. The key is stored as plain text in the browser: use one with a spending limit.
+**Security.** The `Content-Security-Policy` in `netlify.toml`, also written in the page, lets the page contact OpenRouter and OpenAI, and nothing else. The key is stored as plain text in the browser: use one with a spending limit.
 
 ## Limits
 
@@ -62,7 +64,7 @@ The player wins on speed, needs no download and can use the video chip of a phon
 
 - Real phones, Safari and Firefox. The tests run in Chrome on Linux.
 - Real accounts at OpenRouter and OpenAI. The tests use stand-ins.
-- Files really saved from Instagram or TikTok. The tests use generated videos: H.264, HEVC and VP8.
+- Files from TikTok. One real Instagram video, without sound, was read in Chrome on Linux. The tests use generated videos: H.264, HEVC and VP8.
 
 ## Work on it
 
@@ -78,9 +80,11 @@ npm run test:e2e   # needs Chrome and ffmpeg; screenshots go to tests/shots
 
 ## Publish it
 
-On Netlify, import the repository. `netlify.toml` holds the settings: build command `npm run build`, publish directory `dist`, no environment variable. The sign-in with OpenRouter works at any https address.
+**GitHub Pages** shows the live version: each push to `main` that passes the tests is published by `.github/workflows/ci.yml`. Pages cannot send headers, so the build also writes the policy in the page. Two differences with a site of its own: other sites can show it in a frame, and the other pages of the same `github.io` address can read what it saves, the key included.
 
-To serve it under a path instead of at the top of a site: `INSTRACT_BASE=/something/ npm run build`, then serve `dist` there over https with the header of `netlify.toml`. It works behind a password (HTTP basic authentication).
+**On Netlify**, import the repository. `netlify.toml` holds the settings: build command `npm run build`, publish directory `dist`, no environment variable. The sign-in with OpenRouter works at any https address.
+
+To serve it under a path instead of at the top of a site: `INSTRACT_BASE=/something/ npm run build`, then serve `dist` there over https, with the header of `netlify.toml` if you can. It works behind a password (HTTP basic authentication).
 
 ## Licenses
 

@@ -39,12 +39,21 @@ const serviceWorker = (): Plugin => ({
 
 const policy = /Content-Security-Policy = "([^"]+)"/.exec(readFileSync("netlify.toml", "utf8"))![1]!;
 
+/** The policy in the page too, for a host that cannot send headers, such as GitHub Pages. */
+const policyInPage = (): Plugin => ({
+  name: "policy-in-page",
+  apply: "build",
+  // A page cannot say who may frame it: only a header can.
+  transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: policy.replace(/; frame-ancestors [^;]+/, "") }, injectTo: "head-prepend" }],
+});
+
 export default defineConfig({
   base: BASE,
-  plugins: [preact(), ffmpeg(), serviceWorker()],
+  plugins: [preact(), ffmpeg(), serviceWorker(), policyInPage()],
   define: { __FFMPEG__: JSON.stringify(`${BASE}ffmpeg/${VERSION}/`) },
   // The worker of @ffmpeg/ffmpeg must stay a file of its own.
   optimizeDeps: { exclude: ["@ffmpeg/ffmpeg"] },
   build: { target: "es2022", assetsInlineLimit: 0 },
-  preview: { headers: { "content-security-policy": policy, "referrer-policy": "no-referrer" } },
+  // Under a path, as on GitHub Pages: no headers, so the tests rely on the policy in the page.
+  preview: BASE !== "/" ? {} : { headers: { "content-security-policy": policy, "referrer-policy": "no-referrer" } },
 });
