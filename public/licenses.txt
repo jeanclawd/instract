@@ -1,0 +1,16 @@
+instract uses these programs. They are not changed.
+
+FFmpeg, compiled to WebAssembly as @ffmpeg/core 0.13.0 (files /ffmpeg/0.13.0/*)
+  License: GNU General Public License, version 2 or later. It includes x264 and other libraries.
+  License text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+  Source and build files: https://github.com/ffmpegwasm/ffmpeg.wasm
+  FFmpeg: https://ffmpeg.org
+
+@ffmpeg/ffmpeg 0.13 (runs FFmpeg in a worker)
+  License: MIT, Copyright (c) the ffmpeg.wasm authors
+  https://github.com/ffmpegwasm/ffmpeg.wasm/blob/main/LICENSE
+
+Preact and @preact/signals
+  License: MIT, Copyright (c) Jason Miller and the Preact authors
+  https://github.com/preactjs/preact/blob/main/LICENSE
+  https://github.com/preactjs/signals/blob/main/LICENSE
